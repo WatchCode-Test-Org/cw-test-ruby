@@ -1,12 +1,13 @@
 # Planted findings: cw-test-ruby
 
-53 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
+66 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
 
 | Type | Planted |
 |---|---|
 | SAST | 8 |
 | SCA | 4 |
 | CBOM | 14 |
+| AI-BOM | 13 |
 | IaC | 16 |
 | Secrets | 11 |
 
@@ -51,6 +52,24 @@
 | cbom-13 | RSA-1024 private key | `qa-fixtures/crypto/certs/weak.key` |
 | cbom-14 | EC-P-256 private key | `qa-fixtures/crypto/certs/ec.key` |
 
+## AI-BOM: AI in use
+
+| # | Kind | Asset | Location |
+|---|---|---|---|
+| aibom-01 | Model | gpt-4o-mini | `qa-fixtures/ai/ai_use.rb:11` |
+| aibom-02 | Model | text-embedding-3-small | `qa-fixtures/ai/ai_use.rb:12` |
+| aibom-03 | Model | claude-sonnet-4-5 | `qa-fixtures/ai/ai_use.rb:16` |
+| aibom-04 | Model | llama3.1:8b | `qa-fixtures/ai/ai_use.rb:20` |
+| aibom-05 | Model | tiny-qa.gguf | `qa-fixtures/ai/models/tiny-qa.gguf` |
+| aibom-06 | AI service | Anthropic API | `qa-fixtures/ai/ai_use.rb:2` |
+| aibom-07 | AI service | OpenAI API | `qa-fixtures/ai/ai_use.rb:4` |
+| aibom-08 | AI service | Ollama | `qa-fixtures/ai/ai_use.rb:20` |
+| aibom-09 | AI service | Mistral AI API | `qa-fixtures/ai/ai_use.rb:24` |
+| aibom-10 | Library | anthropic 1.14.0 | `qa-fixtures/ai/ai_use.rb:2` |
+| aibom-11 | Library | ruby-openai 8.3.0 | `qa-fixtures/ai/ai_use.rb:4` |
+| aibom-12 | MCP server | @modelcontextprotocol/server-github | `qa-fixtures/ai/.mcp.json:3` |
+| aibom-13 | MCP server | docs | `qa-fixtures/ai/.mcp.json:8` |
+
 ## IaC: misconfigurations
 
 | # | CodeWatch rule | Finding | Location |
@@ -94,6 +113,8 @@ Safe code next to the flaws. A finding here is a false positive.
 
 - `qa-fixtures/sast/vulnerable_controller.rb:34`: Parameterized query (not CWE-89)
 - `qa-fixtures/secrets/app.env:6`: Placeholder, not a secret
+- `qa-fixtures/ai/ai_use.rb:6`: Model name in a comment (not AI)
+- `qa-fixtures/ai/ai_use.rb:7`: A printer model, not an AI model (not AI)
 
 ## What else a scan shows
 
