@@ -1,0 +1,16 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    actionpack (5.2.2)
+    loofah (2.2.2)
+    nokogiri (1.10.3)
+    rack (2.0.7)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  actionpack (= 5.2.2)
+  loofah (= 2.2.2)
+  nokogiri (= 1.10.3)
+  rack (= 2.0.7)
